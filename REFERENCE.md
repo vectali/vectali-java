@@ -45,7 +45,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>com.vectali</groupId>
   <artifactId>vectali-java</artifactId>
-  <version>0.2.0</version>
+  <version>0.3.0</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -55,7 +55,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "com.vectali:vectali-java:0.2.0"
+compile "com.vectali:vectali-java:0.3.0"
 ```
 
 ### Others
@@ -68,7 +68,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/vectali-java-0.2.0.jar`
+- `target/vectali-java-0.3.0.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -124,6 +124,7 @@ Class | Method | HTTP request | Description
 ## Documentation for Models
 
  - [BillingSummary](docs/BillingSummary.md)
+ - [BillingSummaryApiCredits](docs/BillingSummaryApiCredits.md)
  - [BillingSummaryApiStarter](docs/BillingSummaryApiStarter.md)
  - [BillingSummaryFreeExports](docs/BillingSummaryFreeExports.md)
  - [BillingSummaryWebCredits](docs/BillingSummaryWebCredits.md)

@@ -10,8 +10,9 @@
 |**mode** | [**ModeEnum**](#ModeEnum) |  |  |
 |**availablePlans** | [**List&lt;AvailablePlansEnum&gt;**](#List&lt;AvailablePlansEnum&gt;) |  |  [optional] |
 |**freeExports** | [**BillingSummaryFreeExports**](BillingSummaryFreeExports.md) |  |  |
+|**freeApiConversions** | [**BillingSummaryFreeExports**](BillingSummaryFreeExports.md) |  |  |
 |**webCredits** | [**BillingSummaryWebCredits**](BillingSummaryWebCredits.md) |  |  |
-|**apiCredits** | [**BillingSummaryWebCredits**](BillingSummaryWebCredits.md) |  |  |
+|**apiCredits** | [**BillingSummaryApiCredits**](BillingSummaryApiCredits.md) |  |  |
 |**webPro** | [**BillingSummaryWebPro**](BillingSummaryWebPro.md) |  |  |
 |**apiStarter** | [**BillingSummaryApiStarter**](BillingSummaryApiStarter.md) |  |  |
 |**customerPortalAvailable** | **Boolean** |  |  |

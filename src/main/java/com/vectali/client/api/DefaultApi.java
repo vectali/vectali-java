@@ -333,7 +333,7 @@ public class DefaultApi {
 
   /**
    * Read current account allowance
-   * Read monthly API allowance (apiStarter.remaining), granted API credits (apiCredits.available), and subscription state. Total available conversions is their sum; granted credits work without a subscription. No purchases or changes. Account request limits depend on the active API plan and are shared with legacy routes and MCP; see x-vectali-plan-limits.
+   * Read monthly API allowance (apiStarter.remaining), free lifetime API trial conversions (freeApiConversions.remaining), and total non-subscription API credits (apiCredits.available, which combines free trial conversions and apiCredits.granted). Total available conversions is apiStarter.remaining + apiCredits.available; free trials and granted credits work without a subscription. No purchases or changes. Account request limits depend on the active API plan and are shared with legacy routes and MCP; see x-vectali-plan-limits.
    * @return BillingSummary
    * @throws ApiException if fails to make API call
    */
@@ -343,7 +343,7 @@ public class DefaultApi {
 
   /**
    * Read current account allowance
-   * Read monthly API allowance (apiStarter.remaining), granted API credits (apiCredits.available), and subscription state. Total available conversions is their sum; granted credits work without a subscription. No purchases or changes. Account request limits depend on the active API plan and are shared with legacy routes and MCP; see x-vectali-plan-limits.
+   * Read monthly API allowance (apiStarter.remaining), free lifetime API trial conversions (freeApiConversions.remaining), and total non-subscription API credits (apiCredits.available, which combines free trial conversions and apiCredits.granted). Total available conversions is apiStarter.remaining + apiCredits.available; free trials and granted credits work without a subscription. No purchases or changes. Account request limits depend on the active API plan and are shared with legacy routes and MCP; see x-vectali-plan-limits.
    * @param headers Optional headers to include in the request
    * @return BillingSummary
    * @throws ApiException if fails to make API call
@@ -355,7 +355,7 @@ public class DefaultApi {
 
   /**
    * Read current account allowance
-   * Read monthly API allowance (apiStarter.remaining), granted API credits (apiCredits.available), and subscription state. Total available conversions is their sum; granted credits work without a subscription. No purchases or changes. Account request limits depend on the active API plan and are shared with legacy routes and MCP; see x-vectali-plan-limits.
+   * Read monthly API allowance (apiStarter.remaining), free lifetime API trial conversions (freeApiConversions.remaining), and total non-subscription API credits (apiCredits.available, which combines free trial conversions and apiCredits.granted). Total available conversions is apiStarter.remaining + apiCredits.available; free trials and granted credits work without a subscription. No purchases or changes. Account request limits depend on the active API plan and are shared with legacy routes and MCP; see x-vectali-plan-limits.
    * @return ApiResponse&lt;BillingSummary&gt;
    * @throws ApiException if fails to make API call
    */
@@ -365,7 +365,7 @@ public class DefaultApi {
 
   /**
    * Read current account allowance
-   * Read monthly API allowance (apiStarter.remaining), granted API credits (apiCredits.available), and subscription state. Total available conversions is their sum; granted credits work without a subscription. No purchases or changes. Account request limits depend on the active API plan and are shared with legacy routes and MCP; see x-vectali-plan-limits.
+   * Read monthly API allowance (apiStarter.remaining), free lifetime API trial conversions (freeApiConversions.remaining), and total non-subscription API credits (apiCredits.available, which combines free trial conversions and apiCredits.granted). Total available conversions is apiStarter.remaining + apiCredits.available; free trials and granted credits work without a subscription. No purchases or changes. Account request limits depend on the active API plan and are shared with legacy routes and MCP; see x-vectali-plan-limits.
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;BillingSummary&gt;
    * @throws ApiException if fails to make API call

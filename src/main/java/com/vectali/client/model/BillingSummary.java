@@ -24,6 +24,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
+import com.vectali.client.model.BillingSummaryApiCredits;
 import com.vectali.client.model.BillingSummaryApiStarter;
 import com.vectali.client.model.BillingSummaryFreeExports;
 import com.vectali.client.model.BillingSummaryWebCredits;
@@ -42,6 +43,7 @@ import com.vectali.client.ApiClient;
   BillingSummary.JSON_PROPERTY_MODE,
   BillingSummary.JSON_PROPERTY_AVAILABLE_PLANS,
   BillingSummary.JSON_PROPERTY_FREE_EXPORTS,
+  BillingSummary.JSON_PROPERTY_FREE_API_CONVERSIONS,
   BillingSummary.JSON_PROPERTY_WEB_CREDITS,
   BillingSummary.JSON_PROPERTY_API_CREDITS,
   BillingSummary.JSON_PROPERTY_WEB_PRO,
@@ -152,13 +154,17 @@ public class BillingSummary {
   @javax.annotation.Nonnull
   private BillingSummaryFreeExports freeExports;
 
+  public static final String JSON_PROPERTY_FREE_API_CONVERSIONS = "freeApiConversions";
+  @javax.annotation.Nonnull
+  private BillingSummaryFreeExports freeApiConversions;
+
   public static final String JSON_PROPERTY_WEB_CREDITS = "webCredits";
   @javax.annotation.Nonnull
   private BillingSummaryWebCredits webCredits;
 
   public static final String JSON_PROPERTY_API_CREDITS = "apiCredits";
   @javax.annotation.Nonnull
-  private BillingSummaryWebCredits apiCredits;
+  private BillingSummaryApiCredits apiCredits;
 
   public static final String JSON_PROPERTY_WEB_PRO = "webPro";
   @javax.annotation.Nonnull
@@ -255,6 +261,30 @@ public class BillingSummary {
   }
 
 
+  public BillingSummary freeApiConversions(@javax.annotation.Nonnull BillingSummaryFreeExports freeApiConversions) {
+    this.freeApiConversions = freeApiConversions;
+    return this;
+  }
+
+  /**
+   * Get freeApiConversions
+   * @return freeApiConversions
+   */
+  @javax.annotation.Nonnull
+  @JsonProperty(value = JSON_PROPERTY_FREE_API_CONVERSIONS, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public BillingSummaryFreeExports getFreeApiConversions() {
+    return freeApiConversions;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_FREE_API_CONVERSIONS, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setFreeApiConversions(@javax.annotation.Nonnull BillingSummaryFreeExports freeApiConversions) {
+    this.freeApiConversions = freeApiConversions;
+  }
+
+
   public BillingSummary webCredits(@javax.annotation.Nonnull BillingSummaryWebCredits webCredits) {
     this.webCredits = webCredits;
     return this;
@@ -279,7 +309,7 @@ public class BillingSummary {
   }
 
 
-  public BillingSummary apiCredits(@javax.annotation.Nonnull BillingSummaryWebCredits apiCredits) {
+  public BillingSummary apiCredits(@javax.annotation.Nonnull BillingSummaryApiCredits apiCredits) {
     this.apiCredits = apiCredits;
     return this;
   }
@@ -291,14 +321,14 @@ public class BillingSummary {
   @javax.annotation.Nonnull
   @JsonProperty(value = JSON_PROPERTY_API_CREDITS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public BillingSummaryWebCredits getApiCredits() {
+  public BillingSummaryApiCredits getApiCredits() {
     return apiCredits;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_API_CREDITS, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setApiCredits(@javax.annotation.Nonnull BillingSummaryWebCredits apiCredits) {
+  public void setApiCredits(@javax.annotation.Nonnull BillingSummaryApiCredits apiCredits) {
     this.apiCredits = apiCredits;
   }
 
@@ -390,6 +420,7 @@ public class BillingSummary {
     return Objects.equals(this.mode, billingSummary.mode) &&
         Objects.equals(this.availablePlans, billingSummary.availablePlans) &&
         Objects.equals(this.freeExports, billingSummary.freeExports) &&
+        Objects.equals(this.freeApiConversions, billingSummary.freeApiConversions) &&
         Objects.equals(this.webCredits, billingSummary.webCredits) &&
         Objects.equals(this.apiCredits, billingSummary.apiCredits) &&
         Objects.equals(this.webPro, billingSummary.webPro) &&
@@ -399,7 +430,7 @@ public class BillingSummary {
 
   @Override
   public int hashCode() {
-    return Objects.hash(mode, availablePlans, freeExports, webCredits, apiCredits, webPro, apiStarter, customerPortalAvailable);
+    return Objects.hash(mode, availablePlans, freeExports, freeApiConversions, webCredits, apiCredits, webPro, apiStarter, customerPortalAvailable);
   }
 
   @Override
@@ -409,6 +440,7 @@ public class BillingSummary {
     sb.append("    mode: ").append(toIndentedString(mode)).append("\n");
     sb.append("    availablePlans: ").append(toIndentedString(availablePlans)).append("\n");
     sb.append("    freeExports: ").append(toIndentedString(freeExports)).append("\n");
+    sb.append("    freeApiConversions: ").append(toIndentedString(freeApiConversions)).append("\n");
     sb.append("    webCredits: ").append(toIndentedString(webCredits)).append("\n");
     sb.append("    apiCredits: ").append(toIndentedString(apiCredits)).append("\n");
     sb.append("    webPro: ").append(toIndentedString(webPro)).append("\n");
@@ -475,6 +507,11 @@ public class BillingSummary {
     // add `freeExports` to the URL query string
     if (getFreeExports() != null) {
       joiner.add(getFreeExports().toUrlQueryString(prefix + "freeExports" + suffix));
+    }
+
+    // add `freeApiConversions` to the URL query string
+    if (getFreeApiConversions() != null) {
+      joiner.add(getFreeApiConversions().toUrlQueryString(prefix + "freeApiConversions" + suffix));
     }
 
     // add `webCredits` to the URL query string
