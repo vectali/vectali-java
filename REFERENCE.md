@@ -45,7 +45,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>com.vectali</groupId>
   <artifactId>vectali-java</artifactId>
-  <version>0.3.0</version>
+  <version>0.3.1</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -55,7 +55,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "com.vectali:vectali-java:0.3.0"
+compile "com.vectali:vectali-java:0.3.1"
 ```
 
 ### Others
@@ -68,7 +68,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/vectali-java-0.3.0.jar`
+- `target/vectali-java-0.3.1.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
