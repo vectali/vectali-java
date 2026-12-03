@@ -6,12 +6,12 @@
     <packaging>jar</packaging>
     <name>vectali-java</name>
     <version>0.3.1</version>
-    <url>https://github.com/openapitools/openapi-generator</url>
-    <description>OpenAPI Java</description>
+    <url>https://vectali.com</url>
+    <description>Vectali API client for image vectorization and vector downloads</description>
     <scm>
-        <connection>scm:git:git@github.com:openapitools/openapi-generator.git</connection>
-        <developerConnection>scm:git:git@github.com:openapitools/openapi-generator.git</developerConnection>
-        <url>https://github.com/openapitools/openapi-generator</url>
+        <connection>scm:git:https://github.com/vectali/vectali-java.git</connection>
+        <developerConnection>scm:git:ssh://git@github.com/vectali/vectali-java.git</developerConnection>
+        <url>https://github.com/vectali/vectali-java</url>
     </scm>
 
     <licenses>
@@ -25,7 +25,7 @@
     <developers>
         <developer>
             <name>Vectali</name>
-            <email>team@openapitools.org</email>
+            <email>support@vectali.com</email>
             <organization>Vectali</organization>
             <organizationUrl>https://vectali.com</organizationUrl>
         </developer>
