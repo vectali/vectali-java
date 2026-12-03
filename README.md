@@ -8,17 +8,20 @@
 
 # Vectali Java SDK
 
-Official Java client for converting raster artwork to clean SVG, PDF, EPS, and DXF vectors. Requires Java 11+ and Maven.
+Official Java client for converting raster artwork to clean SVG, PDF, EPS, and DXF vectors. Requires Java 11+ and uses only the standard library.
 
-[Documentation](https://vectali.com/docs/) · [Code Examples](https://vectali.com/docs/code-examples/) · [API Keys](https://app.vectali.com/api) · [Pricing](https://vectali.com/pricing/#api) · [API Reference](./REFERENCE.md)
+[Documentation](https://vectali.com/docs/) · [Code Examples](https://vectali.com/docs/code-examples/) · [API Keys](https://app.vectali.com/api) · [Pricing](https://vectali.com/pricing/#api)
 
 ## Install
 
-Build from this GitHub release (`v0.3.1`):
+Add the Maven Central artifact to your project.
 
-```bash
-git clone --branch v0.3.1 https://github.com/vectali/vectali-java.git
-cd vectali-java && mvn -Dmaven.test.skip=true package
+```xml
+<dependency>
+    <groupId>com.vectali</groupId>
+    <artifactId>vectali-java</artifactId>
+    <version>0.4.0</version>
+</dependency>
 ```
 
 > Every Vectali account includes **3 free hosted API trial conversions** so you can test end-to-end before choosing a plan.
@@ -30,11 +33,15 @@ import com.vectali.client.VectaliClient;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
-var client = new VectaliClient(System.getenv("VECTALI_API_KEY"));
-var result = client.convert(Path.of("logo.png"));
+class Example {
+    public static void main(String[] args) throws Exception {
+        var client = new VectaliClient(System.getenv("VECTALI_API_KEY"));
+        var result = client.convert(Path.of("logo.png"));
 
-Files.writeString(Path.of("logo.svg"), result.getSvg());
-Files.write(Path.of("logo.pdf"), client.download(result.getConversionId(), "pdf"));
+        Files.writeString(Path.of("logo.svg"), result.svg());
+        Files.write(Path.of("logo.pdf"), client.download(result.conversionId(), "pdf"));
+    }
+}
 ```
 
 ## Key Methods
@@ -61,4 +68,4 @@ Files.write(Path.of("logo.pdf"), client.download(result.getConversionId(), "pdf"
 
 ---
 
-Apache-2.0 · Source & tests in [vectali/api-tooling](https://github.com/vectali/api-tooling) (`v0.3.1`).
+Apache-2.0 · Source & tests in [vectali/api-tooling](https://github.com/vectali/api-tooling) (`v0.4.0`).
