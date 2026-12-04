@@ -1,0 +1,36 @@
+name: Verify Maven publishing access
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check token access without publishing
+        env:
+          CENTRAL_USERNAME: ${{ secrets.MAVEN_USERNAME }}
+          CENTRAL_PASSWORD: ${{ secrets.MAVEN_PASSWORD }}
+        run: |
+          python3 - <<'PY'
+          import base64, os, urllib.request, urllib.error
+          username = os.environ["CENTRAL_USERNAME"]
+          password = os.environ["CENTRAL_PASSWORD"]
+          assert username and password, "Both Maven credentials must be configured"
+          token = base64.b64encode((username + ":" + password).encode()).decode()
+          request = urllib.request.Request(
+              "https://central.sonatype.com/api/v1/publisher/status?id=00000000-0000-0000-0000-000000000000",
+              data=b"", method="POST", headers={"Authorization": "Bearer " + token})
+          try:
+              with urllib.request.urlopen(request, timeout=30) as response:
+                  status = response.status
+          except urllib.error.HTTPError as error:
+              status = error.code
+          print("Maven authentication probe HTTP status:", status)
+          print("Expected: 404 for the deliberately nonexistent deployment; 401/403 means access was rejected.")
+          print("Credentials contain unexpected whitespace:", username != username.strip() or password != password.strip())
+          print("Credentials appear to contain a copied web address:", username.startswith("http") or password.startswith("http"))
+          if status in (401, 403):
+              raise SystemExit(1)
+          PY
