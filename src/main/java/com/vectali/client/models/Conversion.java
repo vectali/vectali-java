@@ -13,21 +13,28 @@ import java.util.UUID;
 public final class Conversion implements Json.Value {
     private final Set<String> present;
     private final ConversionAllowanceUsedThisCall allowanceUsedThisCall;
+    private final ConversionBackgroundPath backgroundPath;
+    private final Boolean checkerboardDetected;
     private final UUID conversionId;
+    private final ConversionEnhancePath enhancePath;
     private final ConversionFormat format;
     private final Long optimizedBytes;
     private final Long paths;
     private final Long processingMs;
     private final Boolean reusedResult;
+    private final Boolean stored;
     private final String svg;
 
     private Conversion(Builder builder) {
         this.present = Set.copyOf(builder.present);
         this.allowanceUsedThisCall = builder.allowanceUsedThisCall;
+        this.backgroundPath = builder.backgroundPath;
+        this.checkerboardDetected = builder.checkerboardDetected;
         if (!present.contains("conversionId")) {
             throw new IllegalStateException("Missing required field conversionId");
         }
         this.conversionId = builder.conversionId;
+        this.enhancePath = builder.enhancePath;
         if (!present.contains("format")) {
             throw new IllegalStateException("Missing required field format");
         }
@@ -45,6 +52,7 @@ public final class Conversion implements Json.Value {
         }
         this.processingMs = builder.processingMs;
         this.reusedResult = builder.reusedResult;
+        this.stored = builder.stored;
         if (!present.contains("svg")) {
             throw new IllegalStateException("Missing required field svg");
         }
@@ -63,8 +71,41 @@ public final class Conversion implements Json.Value {
         return present.contains("allowanceUsedThisCall");
     }
 
+    /**
+     * Background processing path. neural_foreground means the photo background was
+     * removed. needs_neural means the background was kept. Transparent images retain
+     * their alpha.
+     */
+    public ConversionBackgroundPath backgroundPath() {
+        return this.backgroundPath;
+    }
+
+    public boolean hasBackgroundPath() {
+        return present.contains("backgroundPath");
+    }
+
+    public Boolean checkerboardDetected() {
+        return this.checkerboardDetected;
+    }
+
+    public boolean hasCheckerboardDetected() {
+        return present.contains("checkerboardDetected");
+    }
+
     public UUID conversionId() {
         return this.conversionId;
+    }
+
+    /**
+     * Pre-trace restoration path. clean2x means the input was restored and upscaled 2x
+     * by Vectali-Clean2x before tracing.
+     */
+    public ConversionEnhancePath enhancePath() {
+        return this.enhancePath;
+    }
+
+    public boolean hasEnhancePath() {
+        return present.contains("enhancePath");
     }
 
     public ConversionFormat format() {
@@ -95,6 +136,18 @@ public final class Conversion implements Json.Value {
         return present.contains("reusedResult");
     }
 
+    /**
+     * Present only for a stateless conversion. The conversion ID cannot retrieve
+     * artwork.
+     */
+    public Boolean stored() {
+        return this.stored;
+    }
+
+    public boolean hasStored() {
+        return present.contains("stored");
+    }
+
     public String svg() {
         return this.svg;
     }
@@ -105,11 +158,20 @@ public final class Conversion implements Json.Value {
         if (json.containsKey("allowance_used_this_call")) {
             builder.allowanceUsedThisCall(Json.decode(json.get("allowance_used_this_call"), ConversionAllowanceUsedThisCall::fromJson));
         }
+        if (json.containsKey("background_path")) {
+            builder.backgroundPath(Json.decode(json.get("background_path"), ConversionBackgroundPath::fromJson));
+        }
+        if (json.containsKey("checkerboard_detected")) {
+            builder.checkerboardDetected(Json.decode(json.get("checkerboard_detected"), Json::bool));
+        }
         if (json.containsKey("conversion_id")) {
             builder.conversionId(Json.decode(json.get("conversion_id"), Json::uuid));
         }
         if (!json.containsKey("conversion_id")) {
             throw new IllegalArgumentException("Missing required field conversionId");
+        }
+        if (json.containsKey("enhance_path")) {
+            builder.enhancePath(Json.decode(json.get("enhance_path"), ConversionEnhancePath::fromJson));
         }
         if (json.containsKey("format")) {
             builder.format(Json.decode(json.get("format"), ConversionFormat::fromJson));
@@ -138,6 +200,9 @@ public final class Conversion implements Json.Value {
         if (json.containsKey("reused_result")) {
             builder.reusedResult(Json.decode(json.get("reused_result"), Json::bool));
         }
+        if (json.containsKey("stored")) {
+            builder.stored(Json.decode(json.get("stored"), Json::bool));
+        }
         if (json.containsKey("svg")) {
             builder.svg(Json.decode(json.get("svg"), Json::string));
         }
@@ -162,8 +227,17 @@ public final class Conversion implements Json.Value {
         if (present.contains("allowanceUsedThisCall")) {
             json.put("allowance_used_this_call", this.allowanceUsedThisCall);
         }
+        if (present.contains("backgroundPath")) {
+            json.put("background_path", this.backgroundPath);
+        }
+        if (present.contains("checkerboardDetected")) {
+            json.put("checkerboard_detected", this.checkerboardDetected);
+        }
         if (present.contains("conversionId")) {
             json.put("conversion_id", this.conversionId);
+        }
+        if (present.contains("enhancePath")) {
+            json.put("enhance_path", this.enhancePath);
         }
         if (present.contains("format")) {
             json.put("format", this.format);
@@ -179,6 +253,9 @@ public final class Conversion implements Json.Value {
         }
         if (present.contains("reusedResult")) {
             json.put("reused_result", this.reusedResult);
+        }
+        if (present.contains("stored")) {
+            json.put("stored", this.stored);
         }
         if (present.contains("svg")) {
             json.put("svg", this.svg);
@@ -202,8 +279,17 @@ public final class Conversion implements Json.Value {
         if (present.contains("allowanceUsedThisCall")) {
             values.put("allowance_used_this_call", this.allowanceUsedThisCall);
         }
+        if (present.contains("backgroundPath")) {
+            values.put("background_path", this.backgroundPath);
+        }
+        if (present.contains("checkerboardDetected")) {
+            values.put("checkerboard_detected", this.checkerboardDetected);
+        }
         if (present.contains("conversionId")) {
             values.put("conversion_id", this.conversionId);
+        }
+        if (present.contains("enhancePath")) {
+            values.put("enhance_path", this.enhancePath);
         }
         if (present.contains("format")) {
             values.put("format", this.format);
@@ -220,6 +306,9 @@ public final class Conversion implements Json.Value {
         if (present.contains("reusedResult")) {
             values.put("reused_result", this.reusedResult);
         }
+        if (present.contains("stored")) {
+            values.put("stored", this.stored);
+        }
         if (present.contains("svg")) {
             values.put("svg", this.svg);
         }
@@ -228,12 +317,16 @@ public final class Conversion implements Json.Value {
 
     public static final class Builder {
         private ConversionAllowanceUsedThisCall allowanceUsedThisCall;
+        private ConversionBackgroundPath backgroundPath;
+        private Boolean checkerboardDetected;
         private UUID conversionId;
+        private ConversionEnhancePath enhancePath;
         private ConversionFormat format;
         private Long optimizedBytes;
         private Long paths;
         private Long processingMs;
         private Boolean reusedResult;
+        private Boolean stored;
         private String svg;
         private final Set<String> present = new HashSet<>();
 
@@ -245,9 +338,27 @@ public final class Conversion implements Json.Value {
             return this;
         }
 
+        public Builder backgroundPath(ConversionBackgroundPath value) {
+            this.backgroundPath = Objects.requireNonNull(value, "backgroundPath");
+            present.add("backgroundPath");
+            return this;
+        }
+
+        public Builder checkerboardDetected(Boolean value) {
+            this.checkerboardDetected = Objects.requireNonNull(value, "checkerboardDetected");
+            present.add("checkerboardDetected");
+            return this;
+        }
+
         public Builder conversionId(UUID value) {
             this.conversionId = Objects.requireNonNull(value, "conversionId");
             present.add("conversionId");
+            return this;
+        }
+
+        public Builder enhancePath(ConversionEnhancePath value) {
+            this.enhancePath = Objects.requireNonNull(value, "enhancePath");
+            present.add("enhancePath");
             return this;
         }
 
@@ -278,6 +389,12 @@ public final class Conversion implements Json.Value {
         public Builder reusedResult(Boolean value) {
             this.reusedResult = Objects.requireNonNull(value, "reusedResult");
             present.add("reusedResult");
+            return this;
+        }
+
+        public Builder stored(Boolean value) {
+            this.stored = Objects.requireNonNull(value, "stored");
+            present.add("stored");
             return this;
         }
 

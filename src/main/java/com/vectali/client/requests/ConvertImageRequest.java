@@ -3,6 +3,12 @@
 package com.vectali.client.requests;
 
 import com.vectali.client.FileUpload;
+import com.vectali.client.models.ConvertImageEnhance;
+import com.vectali.client.models.ConvertImageGeometricSnap;
+import com.vectali.client.models.ConvertImageGeometrySnap;
+import com.vectali.client.models.ConvertImageRemoveBackground;
+import com.vectali.client.models.ConvertImageRemoveCheckerboard;
+import com.vectali.client.models.ConvertImageStore;
 import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
@@ -12,16 +18,30 @@ import java.util.Set;
  */
 public final class ConvertImageRequest {
     private final Set<String> present;
+    private final ConvertImageEnhance enhance;
+    private final ConvertImageGeometricSnap geometricSnap;
+    private final ConvertImageGeometrySnap geometrySnap;
     private final String idempotencyKey;
     private final FileUpload image;
+    private final String palette;
+    private final ConvertImageRemoveBackground removeBackground;
+    private final ConvertImageRemoveCheckerboard removeCheckerboard;
+    private final ConvertImageStore store;
 
     private ConvertImageRequest(Builder builder) {
         this.present = Set.copyOf(builder.present);
+        this.enhance = builder.enhance;
+        this.geometricSnap = builder.geometricSnap;
+        this.geometrySnap = builder.geometrySnap;
         this.idempotencyKey = builder.idempotencyKey;
         if (!present.contains("image")) {
             throw new IllegalStateException("Missing required field image");
         }
         this.image = builder.image;
+        this.palette = builder.palette;
+        this.removeBackground = builder.removeBackground;
+        this.removeCheckerboard = builder.removeCheckerboard;
+        this.store = builder.store;
     }
 
     public static Builder builder() {
@@ -29,9 +49,47 @@ public final class ConvertImageRequest {
     }
 
     /**
-     * Recommended: reuse the same key with identical image bytes when retrying.
-     * Different bytes with a completed key return 409 idempotency_conflict. Omission
-     * creates a fresh key per call.
+     * off disables pre-trace neural restoration (default). auto runs 2x restoration
+     * automatically on small or low-resolution artwork up to 512 px per side. clean2x
+     * forces 2x pre-trace restoration via Vectali-Clean2x on inputs up to 1024 px per
+     * side and 524,288 pixels.
+     */
+    public ConvertImageEnhance enhance() {
+        return this.enhance;
+    }
+
+    public boolean hasEnhance() {
+        return present.contains("enhance");
+    }
+
+    /**
+     * off preserves default fitting. standard recovers source-supported corners, lines
+     * and circular arcs. cad retains exact circular geometry for CAD export.
+     */
+    public ConvertImageGeometricSnap geometricSnap() {
+        return this.geometricSnap;
+    }
+
+    public boolean hasGeometricSnap() {
+        return present.contains("geometricSnap");
+    }
+
+    /**
+     * Compatibility alias for geometric_snap.
+     */
+    public ConvertImageGeometrySnap geometrySnap() {
+        return this.geometrySnap;
+    }
+
+    public boolean hasGeometrySnap() {
+        return present.contains("geometrySnap");
+    }
+
+    /**
+     * Recommended: reuse the same key with identical image bytes and cleanup options
+     * when retrying a stored conversion. Different bytes or cleanup options with a
+     * completed key return 409 idempotency_conflict. Omission creates a fresh key per
+     * call.
      */
     public String idempotencyKey() {
         return this.idempotencyKey;
@@ -42,19 +100,97 @@ public final class ConvertImageRequest {
     }
 
     /**
-     * PNG, JPG, GIF, BMP or WebP, up to 10485760 bytes and 4000000 pixels (4096 per
-     * side).
+     * PNG, JPG, GIF, BMP or WebP, up to 10485760 bytes and 36000000 pixels (8192 per
+     * side). Larger accepted inputs are automatically downscaled to fit 4000000 pixels
+     * and 4096 per side before tracing.
      */
     public FileUpload image() {
         return this.image;
     }
 
+    /**
+     * Comma-separated list of 1 to 32 distinct #RRGGBB brand colors. Locks all region
+     * colors to these exact hex values; transparency is preserved separately.
+     */
+    public String palette() {
+        return this.palette;
+    }
+
+    public boolean hasPalette() {
+        return present.contains("palette");
+    }
+
+    /**
+     * preserve keeps the original background (default). auto removes uniform solid or
+     * fake checkerboard backgrounds on flat graphics and logos, keeps white badge
+     * interiors and opens letter counters. On photos, auto isolates the subject when
+     * possible. Transparent images keep their alpha. graphic applies deterministic
+     * border and checkerboard removal to logos, badges and shaded graphics on a uniform
+     * sheet.
+     */
+    public ConvertImageRemoveBackground removeBackground() {
+        return this.removeBackground;
+    }
+
+    public boolean hasRemoveBackground() {
+        return present.contains("removeBackground");
+    }
+
+    /**
+     * Set to true to remove only a detected fake checkerboard. Use only with
+     * remove_background omitted or set to preserve.
+     */
+    public ConvertImageRemoveCheckerboard removeCheckerboard() {
+        return this.removeCheckerboard;
+    }
+
+    public boolean hasRemoveCheckerboard() {
+        return present.contains("removeCheckerboard");
+    }
+
+    /**
+     * Save the input and SVG for downloads and completed retries. With store=false,
+     * save the returned SVG immediately. Billing and operational metadata remain.
+     */
+    public ConvertImageStore store() {
+        return this.store;
+    }
+
+    public boolean hasStore() {
+        return present.contains("store");
+    }
+
     public static final class Builder {
+        private ConvertImageEnhance enhance;
+        private ConvertImageGeometricSnap geometricSnap;
+        private ConvertImageGeometrySnap geometrySnap;
         private String idempotencyKey;
         private FileUpload image;
+        private String palette;
+        private ConvertImageRemoveBackground removeBackground;
+        private ConvertImageRemoveCheckerboard removeCheckerboard;
+        private ConvertImageStore store;
         private final Set<String> present = new HashSet<>();
 
         private Builder() {}
+
+        public Builder enhance(ConvertImageEnhance value) {
+            this.enhance = Objects.requireNonNull(value, "enhance");
+            present.add("enhance");
+            return this;
+        }
+
+        public Builder geometricSnap(ConvertImageGeometricSnap value) {
+            this.geometricSnap = Objects.requireNonNull(value, "geometricSnap");
+            present.add("geometricSnap");
+            return this;
+        }
+
+        public Builder geometrySnap(ConvertImageGeometrySnap value) {
+            this.geometrySnap = Objects.requireNonNull(value, "geometrySnap");
+            present.add("geometrySnap");
+            return this;
+        }
 
         public Builder idempotencyKey(String value) {
             this.idempotencyKey = Objects.requireNonNull(value, "idempotencyKey");
@@ -65,6 +201,30 @@ public final class ConvertImageRequest {
         public Builder image(FileUpload value) {
             this.image = Objects.requireNonNull(value, "image");
             present.add("image");
+            return this;
+        }
+
+        public Builder palette(String value) {
+            this.palette = Objects.requireNonNull(value, "palette");
+            present.add("palette");
+            return this;
+        }
+
+        public Builder removeBackground(ConvertImageRemoveBackground value) {
+            this.removeBackground = Objects.requireNonNull(value, "removeBackground");
+            present.add("removeBackground");
+            return this;
+        }
+
+        public Builder removeCheckerboard(ConvertImageRemoveCheckerboard value) {
+            this.removeCheckerboard = Objects.requireNonNull(value, "removeCheckerboard");
+            present.add("removeCheckerboard");
+            return this;
+        }
+
+        public Builder store(ConvertImageStore value) {
+            this.store = Objects.requireNonNull(value, "store");
+            present.add("store");
             return this;
         }
 

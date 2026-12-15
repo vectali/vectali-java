@@ -25,21 +25,32 @@ public final class Client {
     }
 
     /**
-     * Use for user-requested vectorization. Maximum 10 MiB and 4000000 pixels (4096 per
-     * side). Requires remaining monthly API allowance or granted API credits. One
-     * successful request consumes one conversion. Reuse the same Idempotency-Key and
-     * image when retrying. Processing can take up to 240 seconds. Plan-based limits are
-     * shared across API keys, browser sessions, legacy routes and MCP. Starter permits
-     * 60 requests/minute, 6 conversion/export attempts/minute and one concurrent engine
-     * job; larger plans permit 120–300 requests/minute, 12–60 engine
-     * attempts/minute and two concurrent engine jobs. See x-vectali-plan-limits and
-     * https://vectali.com/docs/api-lifecycle/#rate-limits. PDF/EPS/DXF exports share
-     * the engine budget; saved SVG downloads do not. Attempts, including invalid
+     * Use for user-requested vectorization. Uploads up to 10 MiB. The hosted API and
+     * remote MCP accept 36 MP and 8,192 px per side. Larger accepted inputs are
+     * automatically resized to the browser preview limits of 4 MP and 4,096 px per side
+     * before tracing. One successful new trace uses one hosted conversion. Active
+     * monthly allowances are used first, then lifetime trials, then grants. Storage
+     * defaults to true. Send store=false for a one-time SVG response with stored:
+     * false. Billing and operational metadata remain. Saved downloads and completed
+     * replay require storage. Retrying a completed stateless request returns 409
+     * result_unavailable. Reuse the same Idempotency-Key, image and background options
+     * when retrying. The optional remove_background field defaults to preserve. The
+     * background_path result also appears in the X-Vectali-Background-Path response
+     * header. Flat logos typically complete in under 1 second and dense illustrations
+     * in 7 to 15 seconds (API timeout 240 seconds, SDK timeout 260 seconds). Image
+     * size, complexity, hardware, network and queue time affect latency. Plan-based
+     * limits are shared across API keys, browser sessions, legacy routes and MCP.
+     * Starter permits 60 requests/minute, 6 conversion/export attempts/minute and one
+     * concurrent engine job; larger plans permit 120–300 requests/minute, 12–60
+     * engine attempts/minute and two concurrent engine jobs. See x-vectali-plan-limits
+     * and https://vectali.com/docs/api-lifecycle/#rate-limits. PDF/EPS/DXF exports
+     * share the engine budget; saved SVG downloads do not. Attempts, including invalid
      * requests and completed retries, count toward the minute budget. RateLimit-Limit,
      * RateLimit-Remaining, RateLimit-Reset and RateLimit-Scope identify the applicable
      * window; Retry-After accompanies 429. Concurrency limits return
-     * concurrency_limited and X-Concurrency-Limit. Photos and tiny details may need
-     * manual cleanup.
+     * concurrency_limited and X-Concurrency-Limit. For clean typography and thin
+     * strokes, use high-contrast source artwork and compare the export at its intended
+     * scale.
      */
     public Conversion convertImage(ConvertImageRequest request) throws IOException, InterruptedException {
         Objects.requireNonNull(request, "request");
@@ -51,7 +62,28 @@ public final class Client {
         }
         transport.authenticate(http, new Transport.Credential[] {new Transport.Credential("", "header", "Authorization", true)});
         Transport.Multipart multipart = new Transport.Multipart();
+        if (request.hasEnhance()) {
+            multipart.add("enhance", request.enhance());
+        }
+        if (request.hasGeometricSnap()) {
+            multipart.add("geometric_snap", request.geometricSnap());
+        }
+        if (request.hasGeometrySnap()) {
+            multipart.add("geometry_snap", request.geometrySnap());
+        }
         multipart.add("image", request.image());
+        if (request.hasPalette()) {
+            multipart.add("palette", request.palette());
+        }
+        if (request.hasRemoveBackground()) {
+            multipart.add("remove_background", request.removeBackground());
+        }
+        if (request.hasRemoveCheckerboard()) {
+            multipart.add("remove_checkerboard", request.removeCheckerboard());
+        }
+        if (request.hasStore()) {
+            multipart.add("store", request.store());
+        }
         http.multipart(multipart);
         BinaryResponse response = transport.send(http);
         int status = response.statusCode();
@@ -144,14 +176,15 @@ public final class Client {
     }
 
     /**
-     * Read monthly API allowance (apiStarter.remaining), free lifetime API trial
-     * conversions (freeApiConversions.remaining), and total non-subscription API
-     * credits (apiCredits.available, which combines free trial conversions and
-     * apiCredits.granted). Total available conversions is apiStarter.remaining +
-     * apiCredits.available; free trials and granted credits work without a
-     * subscription. No purchases or changes. Account request limits depend on the
-     * active API plan and are shared with legacy routes and MCP; see
-     * x-vectali-plan-limits.
+     * Read monthly Web Pro allowance (webPro.apiConversions.remaining), monthly API
+     * plan allowance (apiStarter.remaining), free lifetime API trial conversions
+     * (freeApiConversions.remaining), and total non-subscription API credits
+     * (apiCredits.available, which combines free trial conversions and
+     * apiCredits.granted). Total available conversions is
+     * webPro.apiConversions.remaining + apiStarter.remaining + apiCredits.available;
+     * free trials and granted credits work without a subscription. No purchases or
+     * changes. Account request limits depend on the active API plan and are shared with
+     * legacy routes and MCP; see x-vectali-plan-limits.
      */
     public BillingSummary getAllowance(GetAllowanceRequest request) throws IOException, InterruptedException {
         Objects.requireNonNull(request, "request");

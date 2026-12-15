@@ -12,6 +12,7 @@ import java.util.Set;
 public final class BillingSummaryWebPro implements Json.Value {
     private final Set<String> present;
     private final Boolean active;
+    private final BillingSummaryWebProApiConversions apiConversions;
     private final Boolean cancelAtPeriodEnd;
     private final String currentPeriodEnd;
     private final String status;
@@ -22,6 +23,7 @@ public final class BillingSummaryWebPro implements Json.Value {
             throw new IllegalStateException("Missing required field active");
         }
         this.active = builder.active;
+        this.apiConversions = builder.apiConversions;
         if (!present.contains("cancelAtPeriodEnd")) {
             throw new IllegalStateException("Missing required field cancelAtPeriodEnd");
         }
@@ -44,6 +46,14 @@ public final class BillingSummaryWebPro implements Json.Value {
         return this.active;
     }
 
+    public BillingSummaryWebProApiConversions apiConversions() {
+        return this.apiConversions;
+    }
+
+    public boolean hasApiConversions() {
+        return present.contains("apiConversions");
+    }
+
     public Boolean cancelAtPeriodEnd() {
         return this.cancelAtPeriodEnd;
     }
@@ -64,6 +74,9 @@ public final class BillingSummaryWebPro implements Json.Value {
         }
         if (!json.containsKey("active")) {
             throw new IllegalArgumentException("Missing required field active");
+        }
+        if (json.containsKey("apiConversions")) {
+            builder.apiConversions(Json.decode(json.get("apiConversions"), BillingSummaryWebProApiConversions::fromJson));
         }
         if (json.containsKey("cancelAtPeriodEnd")) {
             builder.cancelAtPeriodEnd(Json.decode(json.get("cancelAtPeriodEnd"), Json::bool));
@@ -101,6 +114,9 @@ public final class BillingSummaryWebPro implements Json.Value {
         if (present.contains("active")) {
             json.put("active", this.active);
         }
+        if (present.contains("apiConversions")) {
+            json.put("apiConversions", this.apiConversions);
+        }
         if (present.contains("cancelAtPeriodEnd")) {
             json.put("cancelAtPeriodEnd", this.cancelAtPeriodEnd);
         }
@@ -129,6 +145,9 @@ public final class BillingSummaryWebPro implements Json.Value {
         if (present.contains("active")) {
             values.put("active", this.active);
         }
+        if (present.contains("apiConversions")) {
+            values.put("apiConversions", this.apiConversions);
+        }
         if (present.contains("cancelAtPeriodEnd")) {
             values.put("cancelAtPeriodEnd", this.cancelAtPeriodEnd);
         }
@@ -143,6 +162,7 @@ public final class BillingSummaryWebPro implements Json.Value {
 
     public static final class Builder {
         private Boolean active;
+        private BillingSummaryWebProApiConversions apiConversions;
         private Boolean cancelAtPeriodEnd;
         private String currentPeriodEnd;
         private String status;
@@ -153,6 +173,12 @@ public final class BillingSummaryWebPro implements Json.Value {
         public Builder active(Boolean value) {
             this.active = Objects.requireNonNull(value, "active");
             present.add("active");
+            return this;
+        }
+
+        public Builder apiConversions(BillingSummaryWebProApiConversions value) {
+            this.apiConversions = Objects.requireNonNull(value, "apiConversions");
+            present.add("apiConversions");
             return this;
         }
 

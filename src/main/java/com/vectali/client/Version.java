@@ -1,7 +1,7 @@
 package com.vectali.client;
 
 final class Version {
-    static final String SDK = "0.4.1";
+    static final String SDK = "0.5.0";
 
     private Version() {}
 }

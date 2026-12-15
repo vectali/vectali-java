@@ -20,7 +20,7 @@ Add the Maven Central artifact to your project.
 <dependency>
     <groupId>com.vectali</groupId>
     <artifactId>vectali-java</artifactId>
-    <version>0.4.1</version>
+    <version>0.5.0</version>
 </dependency>
 ```
 
@@ -68,4 +68,4 @@ class Example {
 
 ---
 
-Apache-2.0 · Source & tests in [vectali/api-tooling](https://github.com/vectali/api-tooling) (`v0.4.1`).
+Apache-2.0 · Source & tests in [vectali/api-tooling](https://github.com/vectali/api-tooling) (`v0.5.0`).
